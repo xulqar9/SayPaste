@@ -22,7 +22,11 @@ release blocker, not a completed compatibility claim.
 
 There is no simulated input, auto-paste, game-process access, overlay, wake
 word, or idle microphone capture. This design avoids game integration, but
-does **not** guarantee acceptance by every anti-cheat system.
+does **not** guarantee acceptance by every anti-cheat system. It also means
+the target chat box must accept standard Windows paste: a few games
+(Rocket League, for example) do not implement **Ctrl+V** in their chat, and
+SayPaste will not type text into a game as a workaround. Dictation still
+works for any app that accepts paste, such as Discord or Steam chat.
 
 ## Run on Windows
 
@@ -151,6 +155,7 @@ and [contributing](CONTRIBUTING.md).
 | Missing native DLL / load failure | Install the Microsoft Visual C++ x64 redistributable and keep the full portable folder intact. |
 | Recognition is too slow | Try Tiny, select an explicit language, or compare Auto and CPU while your game is running. |
 | Text was not copied | Check the status message and use **Copy last transcript**. Newer clipboard content is intentionally protected. |
+| Game chat ignores Ctrl+V | Some games never implement paste in chat (Rocket League is a known example). That is a game limitation; SayPaste intentionally never types into games. Verify the text pastes into Notepad, and use dictation with chat apps that accept paste. |
 | Binding does nothing | Finish setup, resume if paused, and release all binding keys before trying again. Reserved shortcuts are rejected. |
 | Windows warns about an unsigned executable | This preview is unsigned. Verify its origin and checksum; do not disable Windows security protections globally. |
 
