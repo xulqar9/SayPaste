@@ -54,7 +54,7 @@ public sealed class DesktopTests(DesktopThread desktop, ITestOutputHelper output
                 var target = new RenderTargetBitmap(650, 1080, 96, 96, PixelFormats.Pbgra32);
                 var background = new DrawingVisual();
                 using (var context = background.RenderOpen())
-                    context.DrawRectangle(SystemColors.WindowBrush, null, new Rect(0, 0, 650, 1080));
+                    context.DrawRectangle((Brush)window.FindResource("ApplicationBackgroundBrush"), null, new Rect(0, 0, 650, 1080));
                 target.Render(background);
                 target.Render(content);
                 var encoder = new PngBitmapEncoder();

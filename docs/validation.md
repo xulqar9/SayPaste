@@ -76,6 +76,7 @@ was also present. The model was multilingual Base, language `en`.
 | Auto mode with Vulkan files removed from a disposable extracted copy | Explicit CPU fallback; expected transcript produced |
 | Extracted portable worker with synthetic capture, 30 real clipboard writes | Median 111 ms; p95 165 ms |
 | Normal automated suite | 31 passed; clipboard-writing test explicitly skipped |
+| Settings window theming | Fluent dark theme rendered correctly on the dev host (dark app mode); light mode relies on the same system-theme resources and needs a manual check |
 
 The portable ZIP was exercised after extraction into a path containing spaces.
 It contains only Windows x64 native backends, includes both .NET runtimes and

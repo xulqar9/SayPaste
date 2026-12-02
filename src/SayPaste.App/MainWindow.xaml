@@ -6,16 +6,40 @@
         mc:Ignorable="d"
         Title="SayPaste" Width="680" Height="850" MinWidth="580" MinHeight="620"
         FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
-        Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"
         Closing="OnClosing">
+    <Window.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="MinHeight" Value="36" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,6,16,6" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,18,0,6" />
+        </Style>
+        <Style x:Key="HintText" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+    </Window.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="32,26,32,28">
             <DockPanel>
                 <Border Width="42" Height="42" CornerRadius="12" Margin="0,0,14,0"
-                        Background="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" DockPanel.Dock="Left">
+                        Background="{DynamicResource AccentFillColorDefaultBrush}" DockPanel.Dock="Left">
                     <Path Data="M 14,10 L 14,20 C 14,26 26,26 26,20 L 26,10 C 26,4 14,4 14,10 M 10,18 L 10,21 C 10,32 30,32 30,21 L 30,18 M 20,30 L 20,36 M 14,36 L 26,36"
-                          Stroke="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" StrokeThickness="2.5"
+                          Stroke="{DynamicResource TextOnAccentFillColorPrimaryBrush}" StrokeThickness="2.5"
                           Stretch="Uniform" Margin="9,5" />
                 </Border>
                 <StackPanel>
@@ -25,13 +49,13 @@
             </DockPanel>
 
             <Border Margin="0,24,0,0" Padding="18" CornerRadius="10"
-                    BorderThickness="1" BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}"
-                    Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}">
+                    BorderThickness="1" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
                 <StackPanel>
                     <TextBlock Text="{Binding StateLabel}" FontSize="17" FontWeight="SemiBold" />
                     <TextBlock Text="{Binding Status}" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite" />
-                    <TextBlock Text="{Binding BackendDescription}" Margin="0,10,0,0" FontSize="12" />
-                    <TextBlock Text="{Binding Latency}" Margin="0,2,0,0" FontSize="12" />
+                    <TextBlock Text="{Binding BackendDescription}" Margin="0,10,0,0" Style="{StaticResource HintText}" />
+                    <TextBlock Text="{Binding Latency}" Margin="0,2,0,0" Style="{StaticResource HintText}" />
                 </StackPanel>
             </Border>
 
@@ -48,7 +72,7 @@
                     <CheckBox Content="Alt" IsChecked="{Binding AltKey}" />
                     <CheckBox Content="Shift" IsChecked="{Binding ShiftKey}" />
                 </WrapPanel>
-                <TextBlock Text="The game also receives this binding. Choose one it does not use." FontSize="12" Margin="0,6,0,0" />
+                <TextBlock Text="The game also receives this binding. Choose one it does not use." Style="{StaticResource HintText}" Margin="0,6,0,0" />
 
                 <TextBlock Text="Microphone" Style="{StaticResource FieldLabel}" />
                 <DockPanel>
@@ -56,7 +80,7 @@
                     <ComboBox ItemsSource="{Binding Microphones}" SelectedItem="{Binding SelectedMicrophone}"
                               DisplayMemberPath="Name" AutomationProperties.Name="Microphone" />
                 </DockPanel>
-                <TextBlock Text="The microphone is active only while you hold the binding or the test button." FontSize="12" Margin="0,6,0,0" />
+                <TextBlock Text="The microphone is active only while you hold the binding or the test button." Style="{StaticResource HintText}" Margin="0,6,0,0" />
 
                 <Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
@@ -72,12 +96,12 @@
                                   AutomationProperties.Name="Spoken language" />
                     </StackPanel>
                 </Grid>
-                <TextBlock Text="Base favors accuracy; Tiny favors speed. Selecting your language helps with short messages." FontSize="12" Margin="0,6,0,0" />
+                <TextBlock Text="Base favors accuracy; Tiny favors speed. Selecting your language helps with short messages." Style="{StaticResource HintText}" Margin="0,6,0,0" />
 
                 <TextBlock Text="Processing" Style="{StaticResource FieldLabel}" />
                 <ComboBox ItemsSource="{Binding Backends}" SelectedValuePath="Value" DisplayMemberPath="Name"
                           SelectedValue="{Binding SelectedBackend}" AutomationProperties.Name="Processing backend" />
-                <TextBlock Text="GPU mode shares resources with your game. Try CPU if you notice an impact." FontSize="12" Margin="0,6,0,0" />
+                <TextBlock Text="GPU mode shares resources with your game. Try CPU if you notice an impact." Style="{StaticResource HintText}" Margin="0,6,0,0" />
                 <CheckBox Content="Play copied, busy, error, and recording-limit sounds" IsChecked="{Binding Sounds}" Margin="0,16,0,12" />
 
                 <WrapPanel>
@@ -110,7 +134,7 @@
                 <Button Content="Copy last transcript" Command="{Binding CopyLastCommand}" Margin="0,0,8,0" />
                 <Button Content="Clear" Command="{Binding ClearLastCommand}" />
             </WrapPanel>
-            <TextBlock Margin="0,20,0,0" FontSize="12"
+            <TextBlock Margin="0,20,0,0" Style="{StaticResource HintText}"
                        Text="Local recognition. No account. No speech uploads. Models download once; audio stays in memory. Windows clipboard history or sync may retain copied text. Closing this window keeps SayPaste in the tray." />
         </StackPanel>
     </ScrollViewer>

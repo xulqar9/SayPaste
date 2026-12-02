@@ -15,7 +15,8 @@ release blocker, not a completed compatibility claim.
 - Windows default microphone or a specific input device.
 - Local multilingual Whisper recognition, with Vulkan GPU acceleration and
   CPU fallback.
-- A tray icon, feedback sounds, and a small settings window.
+- A tray icon, feedback sounds, and a small settings window that follows
+  the Windows light or dark app theme and accent color.
 - Clipboard protection: if you copy something else while dictating, SayPaste
   keeps it and offers **Copy last transcript** instead.
 
