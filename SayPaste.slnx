@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SayPaste.App/SayPaste.App.csproj" />
+    <Project Path="src/SayPaste.Core/SayPaste.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SayPaste.Tests/SayPaste.Tests.csproj" />
+  </Folder>
+</Solution>

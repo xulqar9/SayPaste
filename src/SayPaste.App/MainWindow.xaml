@@ -1,0 +1,117 @@
+﻿<Window x:Class="SayPaste.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="SayPaste" Width="680" Height="850" MinWidth="580" MinHeight="620"
+        FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+        Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"
+        Closing="OnClosing">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,26,32,28">
+            <DockPanel>
+                <Border Width="42" Height="42" CornerRadius="12" Margin="0,0,14,0"
+                        Background="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" DockPanel.Dock="Left">
+                    <Path Data="M 14,10 L 14,20 C 14,26 26,26 26,20 L 26,10 C 26,4 14,4 14,10 M 10,18 L 10,21 C 10,32 30,32 30,21 L 30,18 M 20,30 L 20,36 M 14,36 L 26,36"
+                          Stroke="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" StrokeThickness="2.5"
+                          Stretch="Uniform" Margin="9,5" />
+                </Border>
+                <StackPanel>
+                    <TextBlock Text="SayPaste" FontSize="28" FontWeight="SemiBold" />
+                    <TextBlock Text="Hold to speak. Release to copy." Margin="0,2,0,0" />
+                </StackPanel>
+            </DockPanel>
+
+            <Border Margin="0,24,0,0" Padding="18" CornerRadius="10"
+                    BorderThickness="1" BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}"
+                    Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}">
+                <StackPanel>
+                    <TextBlock Text="{Binding StateLabel}" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Status}" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock Text="{Binding BackendDescription}" Margin="0,10,0,0" FontSize="12" />
+                    <TextBlock Text="{Binding Latency}" Margin="0,2,0,0" FontSize="12" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Margin="0,16,0,0" FontSize="13"
+                       Text="Hold your binding and speak, then release. Open the game's chat and paste with Ctrl+V yourself. SayPaste never sends keys to your game." />
+
+            <StackPanel IsEnabled="{Binding CanEdit}">
+                <TextBlock Text="Push-to-talk binding" Style="{StaticResource FieldLabel}" />
+                <WrapPanel>
+                    <ComboBox ItemsSource="{Binding Keys}" SelectedValuePath="Key" DisplayMemberPath="Value"
+                              SelectedValue="{Binding HotkeyKey}" Width="110" Margin="0,0,18,0"
+                              AutomationProperties.Name="Push-to-talk key" />
+                    <CheckBox Content="Ctrl" IsChecked="{Binding ControlKey}" />
+                    <CheckBox Content="Alt" IsChecked="{Binding AltKey}" />
+                    <CheckBox Content="Shift" IsChecked="{Binding ShiftKey}" />
+                </WrapPanel>
+                <TextBlock Text="The game also receives this binding. Choose one it does not use." FontSize="12" Margin="0,6,0,0" />
+
+                <TextBlock Text="Microphone" Style="{StaticResource FieldLabel}" />
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Refresh" Command="{Binding RefreshMicrophonesCommand}" Margin="8,0,0,0" />
+                    <ComboBox ItemsSource="{Binding Microphones}" SelectedItem="{Binding SelectedMicrophone}"
+                              DisplayMemberPath="Name" AutomationProperties.Name="Microphone" />
+                </DockPanel>
+                <TextBlock Text="The microphone is active only while you hold the binding or the test button." FontSize="12" Margin="0,6,0,0" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Recognition model" Style="{StaticResource FieldLabel}" />
+                        <ComboBox ItemsSource="{Binding Models}" SelectedValuePath="Value" DisplayMemberPath="Name"
+                                  SelectedValue="{Binding SelectedModel}" AutomationProperties.Name="Recognition model" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Spoken language" Style="{StaticResource FieldLabel}" />
+                        <ComboBox ItemsSource="{Binding RecognitionLanguages}" SelectedValuePath="Code" DisplayMemberPath="Name"
+                                  SelectedValue="{Binding SelectedLanguage}" IsTextSearchEnabled="True"
+                                  AutomationProperties.Name="Spoken language" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="Base favors accuracy; Tiny favors speed. Selecting your language helps with short messages." FontSize="12" Margin="0,6,0,0" />
+
+                <TextBlock Text="Processing" Style="{StaticResource FieldLabel}" />
+                <ComboBox ItemsSource="{Binding Backends}" SelectedValuePath="Value" DisplayMemberPath="Name"
+                          SelectedValue="{Binding SelectedBackend}" AutomationProperties.Name="Processing backend" />
+                <TextBlock Text="GPU mode shares resources with your game. Try CPU if you notice an impact." FontSize="12" Margin="0,6,0,0" />
+                <CheckBox Content="Play copied, busy, error, and recording-limit sounds" IsChecked="{Binding Sounds}" Margin="0,16,0,12" />
+
+                <WrapPanel>
+                    <Button Content="Download selected model" Command="{Binding DownloadModelCommand}" Margin="0,0,8,8" />
+                    <Button Content="Import model..." Command="{Binding ImportModelCommand}" Margin="0,0,8,8" />
+                    <Button Content="Save &amp; activate" Command="{Binding ApplyCommand}" Margin="0,0,0,8" FontWeight="SemiBold" />
+                </WrapPanel>
+            </StackPanel>
+
+            <StackPanel Visibility="{Binding IsDownloading, Converter={StaticResource BooleanVisibility}}">
+                <ProgressBar Value="{Binding DownloadProgress}" Maximum="100" Height="6" Margin="0,6,0,8" AutomationProperties.Name="Model download progress" />
+                <Button Content="Cancel download" Command="{Binding CancelDownloadCommand}" HorizontalAlignment="Left" />
+            </StackPanel>
+
+            <Separator Margin="0,16,0,16" />
+            <WrapPanel>
+                <Button x:Name="TestButton" Content="Hold to test" IsEnabled="{Binding CanTest}" Margin="0,0,8,8"
+                        PreviewMouseLeftButtonDown="OnTestPressed" PreviewMouseLeftButtonUp="OnTestReleased"
+                        LostMouseCapture="OnTestCaptureLost" PreviewKeyDown="OnTestKeyDown" PreviewKeyUp="OnTestKeyUp"
+                        LostKeyboardFocus="OnTestFocusLost"
+                        AutomationProperties.HelpText="Hold this button or Space while focused to record. Release to transcribe and copy." />
+                <Button Content="{Binding PauseLabel}" Command="{Binding TogglePauseCommand}" Margin="0,0,8,8" />
+                <Button Content="Cancel message" Command="{Binding CancelCommand}" Margin="0,0,0,8" />
+            </WrapPanel>
+            <TextBlock Text="Last transcript" Style="{StaticResource FieldLabel}" />
+            <TextBox Text="{Binding LastTranscript, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" MinHeight="64"
+                     MaxHeight="160" VerticalScrollBarVisibility="Auto" Padding="10"
+                     AutomationProperties.Name="Last transcript" />
+            <WrapPanel Margin="0,8,0,0">
+                <Button Content="Copy last transcript" Command="{Binding CopyLastCommand}" Margin="0,0,8,0" />
+                <Button Content="Clear" Command="{Binding ClearLastCommand}" />
+            </WrapPanel>
+            <TextBlock Margin="0,20,0,0" FontSize="12"
+                       Text="Local recognition. No account. No speech uploads. Models download once; audio stays in memory. Windows clipboard history or sync may retain copied text. Closing this window keeps SayPaste in the tray." />
+        </StackPanel>
+    </ScrollViewer>
+</Window>
